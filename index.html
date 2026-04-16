@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Due – $307</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --off-white: #f5f2ec;
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --muted: #6b6456;
+      --line: rgba(201,168,76,0.2);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--black);
+      color: var(--off-white);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 180px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    /* Ambient glow */
+    .glow {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      border: 1px solid var(--line);
+      background: rgba(15,13,10,0.85);
+      backdrop-filter: blur(12px);
+      padding: 48px 36px 40px;
+      animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      animation: fadeUp 0.7s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(52px, 15vw, 72px);
+      line-height: 1;
+      color: var(--off-white);
+      margin-bottom: 6px;
+      animation: fadeUp 0.7s 0.15s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .title {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      animation: fadeUp 0.7s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s 0.25s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .schedule {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.7s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid rgba(201,168,76,0.08);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .payment-row:hover {
+      border-color: rgba(201,168,76,0.25);
+      background: rgba(201,168,76,0.03);
+    }
+
+    .payment-num {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .payment-date {
+      font-size: 12px;
+      color: var(--off-white);
+      letter-spacing: 0.05em;
+    }
+
+    .payment-amt {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cta {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      animation: fadeUp 0.7s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.2s;
+    }
+
+    .cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .cta:active {
+      transform: translateY(0);
+    }
+
+    .cta.done {
+      background: #2a3d2a;
+      color: #6fcf6f;
+    }
+
+    .footnote {
+      margin-top: 20px;
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.08em;
+      line-height: 1.6;
+      animation: fadeUp 0.7s 0.45s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .corner-mark {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: rgba(201,168,76,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrapper">
+    <div class="card">
+      <div class="label">Payment Schedule</div>
+      <div class="amount">$307</div>
+      <div class="title">5 payments · every two weeks</div>
+      <div class="divider"></div>
+
+      <div class="schedule" id="schedule"></div>
+
+      <button class="cta" id="addBtn" onclick="downloadICS()">
+        + Add All Dates to Apple Calendar
+      </button>
+
+      <div class="footnote">
+        Tap the button · Open the downloaded file<br>
+        Confirm in Calendar — all 5 dates added at once
+      </div>
+
+      <div class="corner-mark">ICS · APPLE CALENDAR</div>
+    </div>
+  </div>
+
+  <script>
+    // Payment dates — May 15 2025, then every 14 days × 5
+    const startDate = new Date('2025-05-15T09:00:00');
+    const payments = [];
+    for (let i = 0; i < 5; i++) {
+      const d = new Date(startDate);
+      d.setDate(d.getDate() + i * 14);
+      payments.push(d);
+    }
+
+    const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+    // Render schedule
+    const schedule = document.getElementById('schedule');
+    payments.forEach((d, i) => {
+      const row = document.createElement('div');
+      row.className = 'payment-row';
+      row.innerHTML = `
+        <span class="payment-num">0${i+1}</span>
+        <span class="payment-date">${dayNames[d.getDay()]}, ${monthNames[d.getMonth()]} ${d.getDate()} ${d.getFullYear()}</span>
+        <span class="payment-amt">$307</span>
+      `;
+      schedule.appendChild(row);
+    });
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function formatICSDate(d) {
+      return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    }
+
+    function makeUID(i) {
+      return `payment-307-${i}-daetrius@craigstone`;
+    }
+
+    function downloadICS() {
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Daetrius//Payment Reminder//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+
+      payments.forEach((d, i) => {
+        const endDate = new Date(d);
+        endDate.setHours(endDate.getHours() + 1);
+
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${makeUID(i)}`);
+        lines.push(`DTSTART:${formatICSDate(d)}`);
+        lines.push(`DTEND:${formatICSDate(endDate)}`);
+        lines.push(`SUMMARY:Payment Due – $307`);
+        lines.push(`DESCRIPTION:Payment ${i+1} of 5 · $307 due`);
+        lines.push(`STATUS:CONFIRMED`);
+        lines.push(`BEGIN:VALARM`);
+        lines.push(`TRIGGER:-PT1440M`);
+        lines.push(`ACTION:DISPLAY`);
+        lines.push(`DESCRIPTION:Payment Due Tomorrow – $307`);
+        lines.push(`END:VALARM`);
+        lines.push('END:VEVENT');
+      });
+
+      lines.push('END:VCALENDAR');
+
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'payment-schedule-307.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+
+      const btn = document.getElementById('addBtn');
+      btn.textContent = '✓ File Downloaded — Open to Add';
+      btn.classList.add('done');
+    }
+  </script>
+</body>
+</html>
